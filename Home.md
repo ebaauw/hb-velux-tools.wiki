@@ -9,7 +9,7 @@ Normally the gateway responds to a request with the corresponding confirmation m
 However, when certain errors occur, the gateway might respond with an `ERROR` notification instead.
 
 The gateway handles simple requests before sending the corresponding confirmation.
-It continues handling complex requests after sending the corresponding confirmation, resulting one or more notification messages.
+It continues to handle complex requests after sending the corresponding confirmation, resulting one or more notification messages.
 The last notification message indicates that handling of the request has finished, in the command code, or in the message payload.
 
 The gateway also issues unprompted notifications, typically on state changes.
