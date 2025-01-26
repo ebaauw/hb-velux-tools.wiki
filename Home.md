@@ -1,20 +1,53 @@
 Welcome to the hb-velux-tools wiki!
 
-### API Commands
+### API Requests
 
-Section | Command | Status | Parameters | Returns | Notes
--- | -- | -- | -- | -- | --
-5.1.1 | `PASSWORD_ENTER` | + | `password` |
-5.1.2 | `PASSWORD_CHANGE` | ? | `oldPassword`<br>`newPassword` | | untested
-6.1.1 | `GET_VERSION`| + | | map |
-6.1.3 | `GET_PROTOCOL_VERSION` | + | | map |
-6.2.4 | `GET_STATE` | + | | map |
-6.3.1 | `LEAVE_LEARN_STATE` | + | |
-6.4.1 | `SET_UTC` | + | | | Always sets UTC time to current time.
-6.4.3 | `RTC_SET_TIME_ZONE` | + | | | Always sets time zone to UTC.
-6.4.5 | `GET_LOCAL_TIME` | + | | map | Returns `time` as JavaScript `Date`.
-6.5.1 | `REBOOT` | + | | | |
-6.6.1 | `SET_FACTORY_DEFAULT` | - | | | not yet implemented
-6.8.1 | `GET_NETWORK_SETUP` | + | | map | First byte of `address` and `gateway` is reported incorrectly as `0` (at least when configured with DHCP).
-6.9.1 | `SET_NETWORK_SETUP` | ? | `address`<br>`mask`<br>`gateway`<br>`dhcp` | | untested
+Section | Command | Parameters | Returns | Notes
+-- | -- | -- | -- | --
+5.1.1 | `PASSWORD_ENTER` | `password` |
+5.1.2 | `PASSWORD_CHANGE` | `oldPassword`<br>`newPassword` | | untested
+6.1.1 | `GET_VERSION`| | map |
+6.1.3 | `GET_PROTOCOL_VERSION` | | map |
+6.2 | `GET_STATE` | | map |
+6.3 | `LEAVE_LEARN_STATE` | | |
+6.4.1 | `SET_UTC` | | | Always sets UTC time to current time.
+6.4.3 | `RTC_SET_TIME_ZONE` | | | Always sets time zone to UTC.
+6.4.5 | `GET_LOCAL_TIME` | | map | Returns `time` as JavaScript `Date`.
+6.5 | `REBOOT` | | | |
+6.6 | `SET_FACTORY_DEFAULT` | | | not yet implemented
+6.8 | `GET_NETWORK_SETUP` | | map | First byte of `address` and `gateway` is reported incorrectly as `0` (at least when configured with DHCP).
+6.9 | `SET_NETWORK_SETUP` | `address`<br>`mask`<br>`gateway`<br>`dhcp` | | untested
+7.2 | `CS_GET_SYSTEMTABLE_DATA` | | array |
+7.5 | `CS_DISCOVER_NODES` | | | not yet implemented
+7.6 | `CS_REMOVE_NODES` | | | not yet implemented
+7.7 | `CS_VIRGIN_STATE` | | | not yet implemented
+7.8 | `CS_CONTROLLER_COPY` | | | not yet implemented
+7.9 | `CS_GENERATE_NEW_KEY` | | | not yet implemented
+7.10 | `CS_RECEIVE_KEY` | | | not yet implemented
+7.11 | `CS_REPAIR_KEY` | | | not yet implemented
+7.12 | `CS_PGC_JOB` | | | not yet implemented
+7.12 | `CS_ACTIVATE_CONFIGURATION_MODE` | | | not yet implemented
+8.2.1 | `HOUSE_STATUS_MONITOR_ENABLE` | | |
+8.2.3 | `HOUSE_STATUS_MONITOR_DISABLE` | | |
+8.3.1 | `GET_NODE_INFORMATION` | `nodeId` | map |
+8.3.4 | `SET_NODE_VARIATION` | | | not yet implemented
+8.3.6 | `SET_NODE_NAME` | `nodeId`<br>`name` | |
+8.3.10 | `GET_ALL_NODES_INFORMATION` | | array |
+8.3.14 | `SET_NODE_ORDER_AND_PLACEMENT` | | | not yet implemented
+8.4.1 | `GET_GROUP_INFORMATION` | `groupId` | map |
+8.4.4 | `NEW_GROUP` | | | not yet implemented
+8.4.6 | `SET_GROUP_INFORMATION` | | | not yet implemented
+8.4.8 | `DELETE_GROUP` | | | not yet implemented
+8.4.11 | `GET_ALL_GROUPS_INFORMATION` | | array |
+9.1.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
+9.1.3 | `CLEAR_ACTIVATION_LOG_` | | | not yet implemented
+9.1.5 | `GET_ACTIVATION_LOG_LINE` | | | not yet implemented
+9.1.7 | `GET_MULTIPLE_ACTIVATION_LOG_LINES` | | | not yet implemented
+10.1 | `GW_COMMAND_SEND_REQ` | `nodeIds`<br>`position` | array |
+10.3 | `STATUS_REQUEST` | `nodeIds` | array
+10.4 | `WINK_SEND` | `nodeIds` | array | Uses `GW_WINK_SEND_NTF` to indicate session has finished, instead of `GW_SESSION_FINISHED_NTF`.
+9.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
+9.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
+
+
 
