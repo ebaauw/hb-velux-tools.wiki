@@ -34,7 +34,7 @@ For simple commands, the promise resolves with the result in the confirmation.
 For complex commands, the result is collected from multiple notifications.
 The promise resolves with the collected result on receipt of the last notification.
 Both the confirmation and the last notification are guarded with timeouts.
-For now these timeouts are fixed at 5s and 60s respectively.
+For now, these timeouts are fixed at 5s and 60s respectively.
 
 `VeluxClient.request()` serialises requests, making sure no request is sent until the previous request has been confirmed.
 It also delays sending a non-session complex command, while a previous instance of that same command still in being handled.
@@ -46,7 +46,7 @@ For verbose debugging, `VelixClient` emits a `send` request before sending a mes
 and a `data` request for each message received from the gateway.
 
 ### API Requests
-The table below shows an overview of the implementation status of all API requests by `VeluxClient.
+The table below shows an overview of the implementation status of all API requests by `VeluxClient`:
 
 Section | Command | Parameters | Returns | Notes
 -- | -- | -- | -- | --
