@@ -8,41 +8,45 @@ The gateway sends confirmation and notification messages to the client, with res
 Normally the gateway responds to a request with the corresponding confirmation message.
 However, when certain errors occur, the gateway might respond with an `ERROR` notification instead.
 
-Handling of a simple requests finishes before the corresponding confirmation.
-Complex requests continue to be handled after the corresponding confirmation, resulting one or more notification messages.
-The last notification message indicates that processing has finished.
+The gateway handles simple requests before sending the corresponding confirmation.
+It continues handling complex requests after sending the corresponding confirmation, resulting one or more notification messages.
+The last notification message indicates that handling of the request has finished, in the command code, or in the message payload.
 
 The gateway also issues unprompted notifications, typically on state changes.
 
 ### Concurrency
-Although the gateway is documented to support two client sessions in parallel, I find it often locks up.
+While the gateway, in principle, seems capable of handling multiple requests in parallel,
+it seems to lock up when it receives another request before the current request has been confirmed.
+In this state, the gateway no longer responds and no longer accepts new client connections, until its power has been cycled.
 
+The gateway is documented to support two client sessions in parallel.
+However, I find it often locks up, presumably because requests from the two clients aren't serialised.
 
+Complex requests that result in io-homecontrol communication with devices are tagged with a client-provided session ID.
+This allows the client to correlate confirmations and notifications to the request.
 
+Confirmations and notifications for other complex requests can only be correlated through the command code.
+Effectively, this means that only one instance of these request types can be handled in parallel.
 
-`async VeluxClient.request()` returns a promise to the result of the request.
+## Implementation
+`VeluxClient.request()` returns a promise to the result of the request.
 For simple commands, the promise resolves with the result in the confirmation.
 For complex commands, the result is collected from multiple notifications.
 The promise resolves with the collected result on receipt of the last notification.
 Both the confirmation and the last notification are guarded with timeouts.
 For now these timeouts are fixed at 5s and 60s respectively.
 
-For debugging purposes, `VeluxClient` emits a `request` event for each request it's about to send,
-a `notification` event for each confirmation or notification received
-and `response` event for each result.
-For verbose debugging, `VelixClient` emits a 
+`VeluxClient.request()` serialises requests, making sure no request is sent until the previous request has been confirmed.
+It also delays sending a non-session complex command, while a previous instance of that same command still in being handled.
 
-Optionally the gateway responds with one or more notification messages, with command code `GW_`_notification_`_NTF`
-Each message contains a command code
-Requests are issued by sending a request command, `GW_`_command_`_REQ`.
-The gateway responds with a confirmation message
+For debugging purposes, `VeluxClient` emits a `request` event for each request it's about to send,
+a `notification` event for each confirmation or notification received,
+and `response` event for each result.
+For verbose debugging, `VelixClient` emits a `send` request before sending a message to the gateway,
+and a `data` request for each message received from the gateway.
 
 ### API Requests
-An API request are named .
-Each API request has a corresponding confirmation command, `GW_`_command_`_CFM`, or an error notification, `GW_ERROR_NTF`.
-Simple requests end with the confirmation; complex requests 
-
-The table below shows an overview of the implementation status of all API requests.
+The table below shows an overview of the implementation status of all API requests by `VeluxClient.
 
 Section | Command | Parameters | Returns | Notes
 -- | -- | -- | -- | --
