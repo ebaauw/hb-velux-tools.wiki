@@ -22,10 +22,10 @@ In this state, the gateway no longer responds and no longer accepts new client c
 The gateway is documented to support two client sessions in parallel.
 However, I find it often locks up, presumably because requests from the two clients aren't serialised.
 
-Complex requests that result in io-homecontrol communication with devices are tagged with a client-provided session ID.
-This allows the client to correlate confirmations and notifications to the request.
+Some complex requests are tagged with a client-provided session ID.
+This allows the client to correlate confirmations and notifications to the request, using the session ID.
 
-Confirmations and notifications for other complex requests can only be correlated through the command code.
+Confirmations and notifications for other complex requests can only be correlated through the respective command codes.
 Effectively, this means that only one instance of these request types can be handled in parallel.
 
 ## Implementation
