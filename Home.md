@@ -46,8 +46,17 @@ Section | Command | Parameters | Returns | Notes
 10.1 | `GW_COMMAND_SEND_REQ` | `nodeIds`<br>`position` | array |
 10.3 | `STATUS_REQUEST` | `nodeIds` | array
 10.4 | `WINK_SEND` | `nodeIds` | array | Uses `GW_WINK_SEND_NTF` to indicate session has finished, instead of `GW_SESSION_FINISHED_NTF`.
-9.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
-9.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
-
+10.5 | `SET_LIMITATION` | | | not yet implemented
+10.6 | `MODE_SEND` | | | not yet implemented
+10.7 | `ACTIVATE_PRODUCTGROUP` | `groupId` | | not yet implemented
+11.1 | `INITIALIZE_SCENE` | | | not yet implemented
+11.2 | `INITIALIZE_SCENE_CANCEL` | | | not yet implemented
+11.4 | `RECORD_SCENE` | | | not yet implemented
+11.5 | `DELETE_SCENE` | | | not yet implemented
+11.6 | `RENAME_SCENE` | | | not yet implemented
+11.7 | `GET_SCENE_LIST` | | | not yet implemented
+11.8 | `GET_SCENE_INFORMATION` | | | not yet implemented
+11.10 | `ACTIVATE_SCENE` | | | not yet implemented
+11.10 | `STOP_SCENE` | | | not yet implemented
 
 
