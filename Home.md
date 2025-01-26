@@ -1,6 +1,48 @@
 Welcome to the hb-velux-tools wiki!
 
+## API
+The KLF 200 API is message based.
+The client sends request messages to the gateway, with command code `GW_`_command_`_REQ`.
+The gateway sends confirmation and notification messages to the client, with respective command codes `GW_`_command_`_CFM`, and `GW_`_notification_`_NTF`.
+
+Normally the gateway responds to a request with the corresponding confirmation message.
+However, when certain errors occur, the gateway might respond with an `ERROR` notification instead.
+
+Handling of a simple requests finishes before the corresponding confirmation.
+Complex requests continue to be handled after the corresponding confirmation, resulting one or more notification messages.
+The last notification message indicates that processing has finished.
+
+The gateway also issues unprompted notifications, typically on state changes.
+
+### Concurrency
+Although the gateway is documented to support two client sessions in parallel, I find it often locks up.
+
+
+
+
+`async VeluxClient.request()` returns a promise to the result of the request.
+For simple commands, the promise resolves with the result in the confirmation.
+For complex commands, the result is collected from multiple notifications.
+The promise resolves with the collected result on receipt of the last notification.
+Both the confirmation and the last notification are guarded with timeouts.
+For now these timeouts are fixed at 5s and 60s respectively.
+
+For debugging purposes, `VeluxClient` emits a `request` event for each request it's about to send,
+a `notification` event for each confirmation or notification received
+and `response` event for each result.
+For verbose debugging, `VelixClient` emits a 
+
+Optionally the gateway responds with one or more notification messages, with command code `GW_`_notification_`_NTF`
+Each message contains a command code
+Requests are issued by sending a request command, `GW_`_command_`_REQ`.
+The gateway responds with a confirmation message
+
 ### API Requests
+An API request are named .
+Each API request has a corresponding confirmation command, `GW_`_command_`_CFM`, or an error notification, `GW_ERROR_NTF`.
+Simple requests end with the confirmation; complex requests 
+
+The table below shows an overview of the implementation status of all API requests.
 
 Section | Command | Parameters | Returns | Notes
 -- | -- | -- | -- | --
