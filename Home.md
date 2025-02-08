@@ -81,10 +81,10 @@ Section | Command | Parameters | Returns | Notes
 8.3.10 | `GET_ALL_NODES_INFORMATION` | | array |
 8.3.14 | `SET_NODE_ORDER_AND_PLACEMENT` | | | not yet implemented
 8.4.1 | `GET_GROUP_INFORMATION` | `groupId` | map |
-8.4.4 | `NEW_GROUP` | | | not yet implemented
-8.4.6 | `SET_GROUP_INFORMATION` | | | not yet implemented
-8.4.8 | `DELETE_GROUP` | | | not yet implemented
-8.4.11 | `GET_ALL_GROUPS_INFORMATION` | | array |
+8.4.4 | `NEW_GROUP` | `name`<br>`velocity`<br>`nodeIds`| map | Only seems to work for user-defined groups (type 0).
+8.4.6 | `SET_GROUP_INFORMATION` | `groupId`<br>`name`<br>`velocity`<br>`nodeIds`<br>`revision`| map | Revision is not updated.
+8.4.8 | `DELETE_GROUP` | `groupId` | map |
+8.4.11 | `GET_ALL_GROUPS_INFORMATION` | | array | Filter seems to be applied always.<br>Filter is hard coded to user-defined groups (type 0).
 9.1.1 | `GET_ACTIVATION_LOG_HEADER` | | | not yet implemented
 9.1.3 | `CLEAR_ACTIVATION_LOG_` | | | not yet implemented
 9.1.5 | `GET_ACTIVATION_LOG_LINE` | | | not yet implemented
