@@ -94,7 +94,7 @@ Section | Command | Parameters | Returns | Notes
 10.4 | `WINK_SEND` | `nodeIds` | array | Uses `GW_WINK_SEND_NTF` to indicate session has finished, instead of `GW_SESSION_FINISHED_NTF`.
 10.5 | `SET_LIMITATION` | | | not yet implemented
 10.6 | `MODE_SEND` | | | not yet implemented
-10.7 | `ACTIVATE_PRODUCTGROUP` | `groupId` | | not yet implemented
+10.7 | `ACTIVATE_PRODUCTGROUP` | `groupId`<br>`position`<br>`velocity` | map |
 11.1 | `INITIALIZE_SCENE` | | | not yet implemented
 11.2 | `INITIALIZE_SCENE_CANCEL` | | | not yet implemented
 11.4 | `RECORD_SCENE` | | | not yet implemented
