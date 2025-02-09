@@ -104,7 +104,7 @@ Section | Command | Parameters | Returns | Notes
 11.8 | `GET_SCENE_INFORMATION` | | | not yet implemented
 11.10 | `ACTIVATE_SCENE` | | | not yet implemented
 11.10 | `STOP_SCENE` | | | not yet implemented
-12.1.1 | `SET_CONTACT_INPUT_LINK` | `inputId`<br>`sceneId`, `groupId`, or `nodeId`<br>`position`<br>`velocity`<br>`successOutputId`<br>`errorOutputId` | map |
+12.1.1 | `SET_CONTACT_INPUT_LINK` | `inputId`<br>`sceneId`<br>`groupId`<br>`nodeId`<br>`position`<br>`velocity`<br>`successOutputId`<br>`errorOutputId` | map | Only specify one of `sceneId`, `groupId`, or `nodeId`.
 12.1.3 | `REMOVE_CONTACT_INPUT_LINK` | `inputId` | map |
 12.1.5 | `GET_CONTACT_INPUT_LINK_LIST` | | array |
 
